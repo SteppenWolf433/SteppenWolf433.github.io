@@ -183,7 +183,7 @@ figcaption {
   visibility: hidden;
   opacity: 0;
   position: absolute;
-  bottom: 140%;
+  bottom: calc(100% + 8px);
   left: 50%;
   transform: translateX(-50%);
   background: rgba(15, 20, 30, 0.94);
@@ -195,6 +195,16 @@ figcaption {
   white-space: nowrap;
   transition: opacity 0.15s ease;
   pointer-events: auto;
+}
+
+/* Invisible bridge so hover doesn't drop between the yellow dot and the tooltip */
+.star-tooltip::after {
+  content: "";
+  position: absolute;
+  top: 100%;
+  left: 0;
+  width: 100%;
+  height: 14px;
 }
 
 .star-tooltip a {
