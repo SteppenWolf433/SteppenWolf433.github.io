@@ -221,25 +221,27 @@ footer {
 /* About Me photo + text layout */
 .about-layout {
   display: flex;
+  flex-direction: row;
+  flex-wrap: nowrap;
   gap: 1.75rem;
   align-items: flex-start;
   margin-bottom: 1.5rem;
 }
 
 .about-text {
-  flex: 1;
+  flex: 1 1 auto;
+  min-width: 0;
 }
 
 .profile-photo {
   width: 200px;
-  max-width: 100%;
+  height: auto;
+  flex: 0 0 200px;
   border-radius: 6px;
   border: 1px solid var(--border);
   object-fit: cover;
-  flex-shrink: 0;
 }
 
-/* Stack photo above text on narrow/mobile screens */
 @media (max-width: 640px) {
   .about-layout {
     flex-direction: column-reverse;
@@ -247,5 +249,6 @@ footer {
   }
   .profile-photo {
     width: 180px;
+    flex: none;
   }
 }
